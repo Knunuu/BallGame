@@ -14,4 +14,10 @@ public class Item : MonoBehaviour
         Debug.Log(gameObject.name + " was hit with force: " + force);
         rb.linearVelocity = direction * force;
     }
+
+    public virtual void Activate(Vector3 direction)
+    {
+        // Default behavior for activation can be defined here
+        Debug.Log(gameObject.name + " was activated in direction: " + direction);
+    }
 }

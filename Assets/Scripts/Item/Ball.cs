@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Ball : Item
 {
+    [SerializeField] private float throwForce = 30f; // Force applied when the ball is thrown
+
     private GameManager subscribedGameManager;
 
     private void OnEnable()
@@ -17,6 +19,12 @@ public class Ball : Item
         {
             OnRoomLoaded();
         }
+    }
+
+    public override void Activate(Vector3 direction)
+    {
+        Vector3 throwDirection = direction.normalized;
+        rb.AddForce(throwDirection * throwForce, ForceMode.Impulse);
     }
 
     private void OnDisable()
@@ -50,5 +58,18 @@ public class Ball : Item
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         transform.position = GameManager.Instance.GetBallSpawnPoint().position;
+    }
+
+    private void OnTriggerEnter(Collider collision)
+    {
+        if (collision.gameObject.CompareTag("Destructable"))
+        {
+            collision.gameObject.GetComponent<Destructable>().TakeDamage(1, transform);
+        }
+
+        if (collision.gameObject.CompareTag("ShitDestructable"))
+        {
+            collision.gameObject.GetComponent<ShitDestructable>().TakeDamage(1, transform);
+        }
     }
 }

@@ -3,11 +3,11 @@ using UnityEngine;
 public class Goal : MonoBehaviour
 {
     [Range(1, 2)][SerializeField] private int teamNumber = 1; // The team number that this goal belongs to
-    private int health = 3;
+    private int health = 1;
 
-    private void OnTriggerEnter(Collider collision)
+    private void OnCollisionEnter(Collision collision)
     {
-        if (collision.CompareTag("Ball"))
+        if (collision.gameObject.CompareTag("Ball"))
         {
             health--;
             if (health > 0)

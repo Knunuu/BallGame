@@ -11,4 +11,22 @@ public class Room : MonoBehaviour
     public Transform[] GetSpawnPointsTeam2() => spawnPointsTeam2;
     public Transform GetBallSpawnPoint() => ballSpawnPoint;
     public Transform GetCameraStartLocation() => cameraStartLocation;
+
+    private Destructable[] destrutableObjs;
+
+    private void Start()
+    {
+        destrutableObjs = GetComponentsInChildren<Destructable>(true);
+    }
+
+    private void OnDisable()
+    {
+        if (destrutableObjs != null)
+        {
+            foreach (Destructable obj in destrutableObjs)
+            {
+                obj.gameObject.SetActive(true);
+            }
+        }
+    }
 }

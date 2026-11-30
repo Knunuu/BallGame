@@ -9,12 +9,12 @@ public class EarthPower : PlayerPower
     private float currentCooldown = 0f;
     private int charge;
     private GameObject[] objectPool;
-    private Player playerRef;
+    private PlayerOld playerRef;
 
     private void Awake()
     {
         objectPool = new GameObject[maxCharge];
-        playerRef = GetComponent<Player>();
+        playerRef = GetComponent<PlayerOld>();
     }
 
     private void Start()
