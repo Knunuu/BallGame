@@ -234,7 +234,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   team: 1
   playerCharacter: {fileID: 3108972532703021385}
-  movingCharacter: {fileID: 7621220410894291547}
   playerCamera: {fileID: 0}
   playerInteract: {fileID: 2823701565761288023}
 --- !u!114 &2823701565761288023
@@ -249,7 +248,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9c8bb535a5a5004493e9c92572c6825, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteract
-  interactDistance: 3
+  interactDistance: 5
   cam: {fileID: 0}
   interactableLayerMask:
     serializedVersion: 2
